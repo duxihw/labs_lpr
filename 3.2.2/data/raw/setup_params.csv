@@ -1,0 +1,5 @@
+param,value,unit
+freq_limit,1,Hz
+voltage_limit,0.03,relative
+phase_scale,1,us/div
+loss_tangent_max,0.001,1
