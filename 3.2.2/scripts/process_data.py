@@ -113,15 +113,13 @@ def run():
         panel(absolute,am.f_kHz,am.U2_V,uf,np.hypot(am.U2_V_u,am.U2_V*GAIN),n)
         panel(normalized,x,y,np.hypot(am.f_kHz_u,x*r.f_kHz_u)/r.f_kHz,
               np.hypot(am.U2_V_u, y*r.U2_V_u)/r.U2_V,n)
-        scale = P["phase_scale"]
+        scale = P[f"phase_scale_C{n}"]
         delay = ph["div"]*scale
         phi = .002*ph.f_kHz*delay
         uphi = np.sqrt((phi*GAIN)**2+(.002*ph.f_kHz*scale*ph.div_u)**2
                         +(.002*delay*np.hypot(ph.f_kHz_u,P["freq_limit"]/1000/ROOT3))**2)
         panel(axph,ph.f_kHz/r.f_kHz,phi,np.hypot(ph.f_kHz_u,ph.f_kHz/r.f_kHz*r.f_kHz_u)/r.f_kHz,uphi,n)
         methods = [("A", widths(am, r)), ("P", widths(ph, r, True, scale))]
-        if n == 7:
-            methods.append(("H", widths(ph, r, True, 2*scale)))
         for tag, outcome in methods:
             if outcome is None:
                 continue
