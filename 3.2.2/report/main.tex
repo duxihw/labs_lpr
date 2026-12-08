@@ -202,25 +202,65 @@ $Q_\varphi=\res{P7q}$ ($\res{P7rel}\%$).
 
 \clearpage
 \section{Векторная диаграмма и выводы}
-Наименьшее отношение $U_C/U_1$ получено для $C_7$.
-На резонансе ток и напряжение на суммарном активном сопротивлении
-сонаправлены с ЭДС. Напряжения на идеальных $L$ и $C$ противоположны.
-При малом $R_S$ их действующие значения приблизительно равны $2{,}74$ В,
-тогда как векторная сумма напряжений на всех элементах равна $0{,}2$ В.
+Для $C_7$ при $f_0=15{,}76$ кГц измерены $U_1=0{,}2$ В и
+$U_C=2{,}74$ В. За начало фаз примем ток $\underline I=I$,
+общий для всех элементов последовательной цепи. При резонансе
+$X_L=\omega_0L=X_C=1/(\omega_0 C_7)=\rho$. Комплексные напряжения равны
+\[
+ \underline U_L=I(R_L+i\rho),\qquad
+ \underline U_C=I(R_S-i\rho),\qquad \underline U_R=IR .
+\]
 \begin{figure}[H]\centering
-\begin{tikzpicture}[>=stealth]
-\draw[->,gray] (-.7,0)--(5.5,0) node[right]{$\mathrm{Re}$};
-\draw[->,gray] (0,-1.85)--(0,1.95) node[above]{$\mathrm{Im}$};
-\draw[->,very thick,blue!60!black] (0,0)--(0,1.55)
- node[right]{$U_L^{\rm react}\simeq 2{,}74$ В};
-\draw[->,very thick,orange!85!black] (0,0)--(0,-1.55)
- node[right]{$U_C^{\rm react}\simeq 2{,}74$ В};
-\draw[->,very thick] (0,0)--(2.6,0) node[below right]{$U_{R_\Sigma}=U_1=0{,}2$ В};
-\draw[->,thick,dashed] (.3,.46)--(2.1,.46) node[right]{$I$};
+\begin{tikzpicture}[>=stealth,font=\small,scale=1.20]
+\tikzset{coil/.style={->,very thick,blue!65!black},
+ capv/.style={->,very thick,orange!82!black},
+ guide/.style={densely dashed,gray!70}}
+\begin{scope}
+\node[font=\small\bfseries] at (1.1,2.55) {Фазы относительно тока};
+\draw[->,gray] (0,-2.16)--(0,2.24) node[left] {$+j$};
+\draw[->,gray] (-.40,0)--(2.85,0);
+\draw[->,thick] (0,0)--(2.3,0) node[above] {$\underline I$};
+\draw[guide] (0,1.77)--(1.05,1.77) (0,-1.77)--(.49,-1.77);
+\draw[coil] (0,0)--(1.05,1.77) node[right] {$\underline U_L$};
+\draw[capv] (0,0)--(.49,-1.77) node[right] {$\underline U_C$};
+\draw (0,.87) arc[start angle=90,end angle=59.32,radius=.87];
+\node at (.30,1.18) {$\delta_L$};
+\draw (0,-1.04) arc[start angle=-90,end angle=-74.53,radius=1.04];
+\draw[thin,gray] (.13,-1.03)--(-.26,-1.22) node[left,black] {$\delta_C$};
+\node[left] at (0,1.77) {$+I\rho$};
+\node[left] at (0,-1.77) {$-I\rho$};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\node[font=\small\bfseries] at (1.67,2.55) {Сложение напряжений};
+\draw[guide] (1.05,1.77)--(1.05,0) (2.72,1.77)--(2.72,0);
+\draw[coil] (0,0)--(1.05,1.77) node[midway,left] {$\underline U_L$};
+\draw[->,thick] (1.05,1.77)--(2.72,1.77) node[midway,above] {$\underline U_R$};
+\draw[capv] (2.72,1.77)--(3.21,0) node[midway,right] {$\underline U_C$};
+\draw[->,very thick] (0,0)--(3.21,0);
+\node at (1.60,-.33) {$\underline U_1\parallel\underline I$};
+\draw[gray] (0,-.8)--(3.21,-.8);
+\foreach \x in {0,1.05,2.72,3.21}{\draw[gray] (\x,-.73)--(\x,-.87);}
+\node[below] at (.525,-.82) {$IR_L$};
+\node[below] at (1.885,-.82) {$IR$};
+\node[below] at (3.01,-.82) {$IR_S$};
+\end{scope}
 \end{tikzpicture}
-\caption{Векторы напряжений при $C_7$. Для горизонтальных и вертикальных
-напряжений использованы разные масштабы. Штриховая стрелка задаёт направление тока.}
+\caption{Резонанс при $C_7$. Слева показаны напряжения на зажимах катушки и
+конденсатора. Справа напряжения сложены по правилу многоугольника, и результирующий
+вектор направлен вдоль тока: $\underline U_L+\underline U_R+\underline U_C=\underline U_1$.
+Для наглядности наклоны увеличены; длины активных составляющих условны.}
+\label{fig:phasors}
 \end{figure}
+Напряжение катушки опережает ток на $90^\circ-\delta_L$, а напряжение
+конденсатора отстаёт на $90^\circ-\delta_C$, где
+$\tan\delta_L=R_L/\rho$ и $\tan\delta_C=R_S/\rho$.
+Для конденсатора $\tan\delta_C<10^{-3}$, поэтому $\delta_C<0{,}058^\circ$.
+Для катушки из $R_L\leq R_\Sigma$ и $Q_U\simeq13{,}7$ следует лишь
+верхняя оценка $\delta_L\lesssim\arctan(1/Q_U)\simeq4{,}2^\circ$.
+Вертикальные составляющие взаимно компенсируются, а горизонтальные дают
+$U_1=I(R_L+R+R_S)$. Поэтому сдвиг между общим током и источником при
+резонансе равен нулю.
+
 Увеличение относительной ёмкости от $1$ до $4{,}03$ снизило частоту
 резонанса примерно вдвое. При переходе от $C_1$ к $C_7$ добротность
 по ширине полосы упала с $\res{A1q}$ до $\res{A7q}$.
