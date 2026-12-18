@@ -7,8 +7,7 @@
 %  Таблицы, графики и числа читаются из ../data/processed/,
 %  которые готовит ../scripts/process_data.py.
 %
-%  До измерений отчёт собирается: таблицы пустые, на месте чисел -- «???»,
-%  на месте осциллограмм -- рамки-заглушки с именем ожидаемого файла.
+%  До измерений отчёт собирается: таблицы пустые, на месте чисел -- «???».
 % ===========================================================================
 
 \input{../../common/latex_template/preamble.tex}
@@ -20,20 +19,8 @@
 % --- Служебные макросы ------------------------------------------------------
 % Короткий пропуск (число/слово, которое надо вписать после измерений)
 \newcommand{\qq}{\textbf{???}}
-% Пропуск, требующий осмысленного текста
-\newcommand{\fillme}{\textbf{?? НЕОБХОДИМО ЗАПОЛНИТЬ ??}}
 % Имя файла моноширинным шрифтом
 \newcommand{\filename}[1]{\texttt{\detokenize{#1}}}
-% Скриншот из report/img/; если файла ещё нет -- рамка-заглушка.
-\newcommand{\labimage}[2]{%
-    \IfFileExists{img/#1}{%
-        \includegraphics[width=#2\linewidth]{img/#1}%
-    }{%
-        \fbox{\parbox[c][0.6\dimexpr#2\linewidth\relax][c]{%
-                \dimexpr#2\linewidth-2\fboxsep-2\fboxrule\relax}{%
-            \centering\small\filename{img/#1}\\[2mm]\fillme}}%
-    }%
-}
 % Итоговые числа из ../data/processed/results.tex: $\res{Vph}$.
 % Если обработка ещё не запускалась -- «???».
 \InputIfFileExists{../data/processed/results.tex}{}{}
@@ -363,17 +350,9 @@ $R = 0$ узел есть и на выходе, при $R\to\infty$ на вых�
 Один конец кабеля через тройник подключён к выходу генератора и к входу
 CH1 осциллографа (тройник "--- непосредственно на входе осциллографа,
 чтобы фазовый сдвиг между входом осциллографа и началом линии был
-минимален), второй конец "--- ко входу CH2 (\cref{fig:setup_cable}).
+минимален), второй конец "--- ко входу CH2.
 Входное сопротивление канала CH2 (50~Ом или 1~МОм) играет роль нагрузки
 линии: 50~Ом "--- согласованная нагрузка, 1~МОм "--- разомкнутый конец.
-
-\begin{figure}[!ht]
-    \centering
-    \labimage{setup_cable.png}{0.7}
-    \caption{Схема установки для наблюдения распространения сигналов вдоль
-             коаксиального кабеля}
-    \label{fig:setup_cable}
-\end{figure}
 
 \subsection{Модель длинной линии}
 Цепочка из 10 катушек $L = 1{,}5$~мГн и конденсаторов $C = 47$~нФ
@@ -458,35 +437,6 @@ $\approx0{,}25$~мкс; их фронты немного затягиваютс�
 спектра. При разомкнутом конце на входе помимо исходного виден
 отражённый импульс, вернувшийся через $2l/V\approx0{,}5$~мкс; при
 согласованной нагрузке отражения нет.
-
-\begin{figure}[!ht]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \labimage{osc_sine_matched.png}{1}
-        \caption{синусоида, 50~Ом}
-    \end{subfigure}\hfill
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \labimage{osc_sine_open.png}{1}
-        \caption{синусоида, 1~МОм}
-    \end{subfigure}
-
-    \vspace{3mm}
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \labimage{osc_pulse_matched.png}{1}
-        \caption{импульсы, 50~Ом}
-    \end{subfigure}\hfill
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \labimage{osc_pulse_open.png}{1}
-        \caption{импульсы, 1~МОм}
-    \end{subfigure}
-    \caption{Характерные осциллограммы сигналов в начале (CH1) и в конце
-             (CH2) кабеля}
-    \label{fig:osc_qual}
-\end{figure}
 
 \subsection{Фазовая и групповая скорости}
 Измеренные резонансные частоты (сигналы в начале и в конце линии
